@@ -1,0 +1,302 @@
+<!DOCTYPE html>  
+<html lang="zh-CN">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>创意开发者 | 个人作品集</title>  
+      
+    <!-- 外部库引入 -->  
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>  
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>  
+  
+    <style>  
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');  
+  
+        :root {  
+            --accent: #00ffaa;  
+            --bg: #050505;  
+        }  
+  
+        body {  
+            font-family: 'Inter', sans-serif;  
+            background-color: var(--bg);  
+            color: white;  
+            overflow-x: hidden;  
+        }  
+  
+        /* 自定义光标 */  
+        #cursor {  
+            width: 20px;  
+            height: 20px;  
+            background: var(--accent);  
+            border-radius: 50%;  
+            position: fixed;  
+            pointer-events: none;  
+            z-index: 9999;  
+            mix-blend-mode: difference;  
+            transition: transform 0.1s ease;  
+        }  
+  
+        /* 玻璃拟态导航 */  
+        nav {  
+            backdrop-filter: blur(10px);  
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);  
+        }  
+  
+        /* 渐变文字 */  
+        .text-gradient {  
+            background: linear-gradient(to right, #fff, #555);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+        }  
+  
+        /* 作品卡片悬停效果 */  
+        .project-card {  
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);  
+            position: relative;  
+            overflow: hidden;  
+            border: 1px solid rgba(255, 255, 255, 0.1);  
+        }  
+  
+        .project-card:hover {  
+            border-color: var(--accent);  
+            transform: translateY(-10px);  
+        }  
+  
+        .project-card img {  
+            transition: transform 0.8s ease;  
+        }  
+  
+        .project-card:hover img {  
+            transform: scale(1.1);  
+        }  
+  
+        #canvas-container {  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            width: 100%;  
+            height: 100%;  
+            z-index: -1;  
+            opacity: 0.6;  
+        }  
+  
+        .scroll-indicator {  
+            animation: bounce 2s infinite;  
+        }  
+  
+        @keyframes bounce {  
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}  
+            40% {transform: translateY(-10px);}  
+            60% {transform: translateY(-5px);}  
+        }  
+    </style>  
+</head>  
+<body>  
+  
+    <div id="cursor"></div>  
+    <div id="canvas-container"></div>  
+  
+    <!-- 导航栏 -->  
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center">  
+        <div class="text-xl font-black tracking-tighter">PORTFOLIO<span class="text-[#00ffaa]">.</span></div>  
+        <div class="hidden md:flex gap-12 text-sm font-medium tracking-widest uppercase">  
+            <a href="#home" class="hover:text-[#00ffaa] transition">首页</a>  
+            <a href="#work" class="hover:text-[#00ffaa] transition">作品</a>  
+            <a href="#about" class="hover:text-[#00ffaa] transition">关于</a>  
+            <a href="#contact" class="hover:text-[#00ffaa] transition">联系</a>  
+        </div>  
+        <button class="bg-white text-black px-6 py-2 rounded-full text-sm font-bold hover:bg-[#00ffaa] transition">开始聊天</button>  
+    </nav>  
+  
+    <!-- 主视觉区 -->  
+    <section id="home" class="h-screen flex flex-col justify-center items-center px-4 relative">  
+        <h1 class="text-6xl md:text-9xl font-black text-center leading-none mb-6 reveal">  
+            JAMES<br><span class="text-gradient">作品集</span>  
+        </h1>  
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl text-center mb-12 reveal">  
+            我是一名专注于体验的设计师
+        </p>  
+        <div class="scroll-indicator absolute bottom-10 text-gray-500">  
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>  
+        </div>  
+    </section>  
+
+     <!-- 技能与关于 -->  
+    <section id="about" class="py-32 px-8 bg-white text-black">  
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">  
+            <div class="relative">  
+                <div class="w-full aspect-square bg-gray-200 rounded-2xl overflow-hidden">  
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">  
+                </div>  
+                <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-[#00ffaa] rounded-full flex items-center justify-center text-center p-4 font-bold rotate-12">  
+                    5年+ 行业经验  
+                </div>  
+            </div>  
+            <div>  
+                <h2 class="text-5xl font-black mb-8 leading-tight">打破传统界面<br>的界限。</h2>  
+                <p class="text-xl text-gray-700 mb-10">  
+                    我不只是编写代码，我是在创造故事。通过融合艺术与技术，我帮助品牌在嘈杂的数字世界中脱颖而出。  
+                </p>  
+                <div class="space-y-6">  
+                    <div class="skill-bar">  
+                        <div class="flex justify-between mb-2 font-bold"><span>前端开发</span><span>95%</span></div>  
+                        <div class="w-full h-1 bg-gray-200"><div class="h-full bg-black w-[95%]"></div></div>  
+                    </div>  
+                    <div class="skill-bar">  
+                        <div class="flex justify-between mb-2 font-bold"><span>3D 建模 & WebGL</span><span>85%</span></div>  
+                        <div class="w-full h-1 bg-gray-200"><div class="h-full bg-black w-[85%]"></div></div>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+  
+    <!-- 作品展示区 -->  
+    <section id="work" class="py-32 px-8 max-w-7xl mx-auto">  
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20">  
+            <div>  
+                <h2 class="text-5xl font-bold mb-4">精选作品集</h2>  
+                <p class="text-gray-500">点击查看项目细节与设计思路</p>  
+            </div>  
+            <div class="text-6xl font-black opacity-10 hidden md:block">01. PROJECTS</div>  
+        </div>  
+  
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">  
+            <!-- 作品 1 -->  
+            <a href="https://zenmux.ai" class="project-link reveal"> 
+              <div class="project-card bg-[#111] rounded-3xl group">  
+                <div class="aspect-video overflow-hidden rounded-t-3xl">  
+                    <img src="https://gd-hbimg-edge.huabanimg.com/small/fed8017906cb275438ef6822a7962b6172c447498bf96-8s4I10_fw480webp?auth_key=1766131200-bbbaba6f59bb489d8886ba35177b5594-0-76fd38c234bb789436fb46d7e37ece51" class="w-full h-full object-cover">  
+                </div>  
+                <div class="p-8">  
+                    <h3 class="text-2xl font-bold mb-2">APP设计</h3>  
+                    <p class="text-gray-400 mb-6">为下一代元宇宙打造的沉浸式UI系统。</p>  
+                    <div class="flex gap-3">  
+                        <span class="px-4 py-1 border border-gray-700 rounded-full text-xs">Three.js</span>  
+                        <span class="px-4 py-1 border border-gray-700 rounded-full text-xs">WebGL</span>  
+                    </div>  
+                </div>  
+            </div>  
+  
+            <!-- 作品 2 -->  
+             <a href="https://zuisdc.com" class="project-link reveal"> 
+              <div class="project-card bg-[#111] rounded-3xl mt-0 md:mt-24">  
+                <div class="aspect-video overflow-hidden rounded-t-3xl">  
+                    <img src="https://gd-hbimg-edge.huabanimg.com/f870d1f166556382615ffd2b96ac129e9bebbaf1a9d00-EY1iM2_fw480webp?auth_key=1766131200-bbbaba6f59bb489d8886ba35177b5594-0-d32c81d52afd4f56b3766b6a0d66f59d" class="w-full h-full object-cover">  
+                </div>  
+                <div class="p-8">  
+                    <h3 class="text-2xl font-bold mb-2">AI智能体</h3>  
+                    <p class="text-gray-400 mb-6">极简主义风格的健康追踪数据可视化平台。</p>  
+                    <div class="flex gap-3">  
+                        <span class="px-4 py-1 border border-gray-700 rounded-full text-xs">React Native</span>  
+                        <span class="px-4 py-1 border border-gray-700 rounded-full text-xs">GSAP</span>  
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </section>  
+ 
+           
+
+  
+   
+  
+    <!-- 页脚/联系方式 -->  
+    <footer id="contact" class="py-32 px-8 text-center">  
+        <h2 class="text-4xl md:text-7xl font-black mb-12">准备好开启<br>新项目了吗？</h2>  
+        <a href="mailto:hello@example.com" class="text-2xl md:text-4xl text-[#00ffaa] underline font-light hover:text-white transition">hello@yoursite.com</a>  
+        <div class="mt-24 pt-12 border-t border-gray-900 flex flex-col md:flex-row justify-between text-gray-500 text-sm">  
+            <p>© 2024 DESIGNED BY YOU. ALL RIGHTS RESERVED.</p>  
+            <div class="flex gap-8 mt-4 md:mt-0 justify-center">  
+                <a href="#">微博</a>  
+                <a href="#">知乎</a>  
+                <a href="#">GitHub</a>  
+            </div>  
+        </div>  
+    </footer>  
+  
+    <script>  
+        // 1. 初始化平滑滚动 (Lenis)  
+        const lenis = new Lenis();  
+        function raf(time) {  
+            lenis.raf(time);  
+            requestAnimationFrame(raf);  
+        }  
+        requestAnimationFrame(raf);  
+  
+        // 2. 自定义光标逻辑  
+        const cursor = document.getElementById('cursor');  
+        window.addEventListener('mousemove', (e) => {  
+            gsap.to(cursor, {  
+                x: e.clientX - 10,  
+                y: e.clientY - 10,  
+                duration: 0.3  
+            });  
+        });  
+  
+        // 3. Three.js 背景特效 (流动的波浪粒子)  
+        const container = document.getElementById('canvas-container');  
+        const scene = new THREE.Scene();  
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);  
+        const renderer = new THREE.WebGLRenderer({ alpha: true });  
+        renderer.setSize(window.innerWidth, window.innerHeight);  
+        container.appendChild(renderer.domElement);  
+  
+        const geometry = new THREE.BufferGeometry();  
+        const vertices = [];  
+        for (let i = 0; i < 5000; i++) {  
+            vertices.push(THREE.MathUtils.randFloatSpread(2000), THREE.MathUtils.randFloatSpread(2000), THREE.MathUtils.randFloatSpread(2000));  
+        }  
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));  
+        const particles = new THREE.Points(geometry, new THREE.PointsMaterial({ color: 0x00ffaa, size: 2 }));  
+        scene.add(particles);  
+        camera.position.z = 1000;  
+  
+        function animateParticles() {  
+            requestAnimationFrame(animateParticles);  
+            particles.rotation.x += 0.0005;  
+            particles.rotation.y += 0.001;  
+            renderer.render(scene, camera);  
+        }  
+        animateParticles();  
+  
+        // 4. GSAP 入场动画  
+        gsap.registerPlugin(ScrollTrigger);  
+  
+        // 首页文字淡入  
+        gsap.from(".reveal", {  
+            y: 100,  
+            opacity: 0,  
+            duration: 1.2,  
+            stagger: 0.2,  
+            ease: "power4.out"  
+        });  
+  
+        // 作品卡片滚动视差  
+        gsap.utils.toArray(".project-card").forEach(card => {  
+            gsap.from(card, {  
+                scrollTrigger: {  
+                    trigger: card,  
+                    start: "top bottom-=100",  
+                    toggleActions: "play none none reverse"  
+                },  
+                y: 100,  
+                opacity: 0,  
+                duration: 1,  
+                ease: "power3.out"  
+            });  
+        });  
+  
+        // 窗口缩放适配  
+        window.addEventListener('resize', () => {  
+            camera.aspect = window.innerWidth / window.innerHeight;  
+            camera.updateProjectionMatrix();  
+            renderer.setSize(window.innerWidth, window.innerHeight);  
+        });  
+    </script>  
+</body>  
+</html>  
